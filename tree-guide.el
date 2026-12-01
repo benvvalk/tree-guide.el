@@ -1153,7 +1153,8 @@ explanation."
 
 (defun tree-guide--indent-post-command-hook ()
   "Rehide indentation whitespace, after completing indentation-sensitive commands."
-  (add-to-invisibility-spec 'tree-guide)
+  (unless (memq 'tree-guide buffer-invisibility-spec)
+    (add-to-invisibility-spec 'tree-guide))
   ;; If point is inside invisible text, move point to the first visible
   ;; character on the line.
   ;;
