@@ -537,9 +537,14 @@ quickly as possible."
     ;; to do. We simply need to return the original value
     ;; CHANGE-REGION as sole item of `resume-ranges', so that the
     ;; update work will be completed later.
+    ;;
+    ;; Note: Adding t arg for `allow-zero-width-flag' fixes infinite timer
+    ;; loop on empty buffer (benvvalk/tree-guide.el#6). When the buffer is
+    ;; empty, `change-region' and `update-bounds' are both '(1 . 1).
     (if (null (tree-guide--range-intersect
                (cons change-beg change-end)
-               (cons update-beg update-end)))
+               (cons update-beg update-end)
+               t))                        ; allow-zero-width-flag
         (push change-region resume-ranges)
       (let* ((beg (max change-beg update-beg))
              (end (min change-end update-end))
